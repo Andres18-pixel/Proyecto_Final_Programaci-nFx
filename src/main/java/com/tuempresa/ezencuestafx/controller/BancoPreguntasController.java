@@ -5,7 +5,6 @@ import com.tuempresa.ezencuestafx.db.PreguntaDAO;
 import com.tuempresa.ezencuestafx.model.Encuesta;
 import com.tuempresa.ezencuestafx.model.Pregunta;
 import com.tuempresa.ezencuestafx.model.PreguntaGuardada;
-import com.tuempresa.ezencuestafx.model.Rol;
 import com.tuempresa.ezencuestafx.model.TipoPregunta;
 import com.tuempresa.ezencuestafx.model.Usuario;
 import com.tuempresa.ezencuestafx.util.Animaciones;
@@ -123,9 +122,8 @@ public class BancoPreguntasController {
         this.encuestaDestino = encuestaActual;
         Usuario usuario = Sesion.getUsuario();
 
-        String quien = usuario.getRol() == Rol.DOCENTE ? "tus clases" : "tus investigaciones";
         lblDescripcion.setText("Hola " + usuario.getPrimerNombre() + ", aquí están las preguntas que ya usaste en "
-                + quien + ". Selecciona una o varias (Ctrl + clic) y agrégalas a \"" + encuestaActual.getTitulo() + "\".");
+                + "tus encuestas. Selecciona una o varias (Ctrl + clic) y agrégalas a \"" + encuestaActual.getTitulo() + "\".");
 
         try {
             todas.setAll(preguntaDAO.listarBanco(usuario.getId()));

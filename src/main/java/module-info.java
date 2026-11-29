@@ -4,6 +4,8 @@ module com.tuempresa.ezencuestafx {
     requires org.apache.poi.ooxml;
     requires java.sql;
     requires org.postgresql.jdbc;
+    requires jasperreports;
+    requires java.desktop;
 
     opens com.tuempresa.ezencuestafx to javafx.fxml;
     opens com.tuempresa.ezencuestafx.controller to javafx.fxml;

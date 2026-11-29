@@ -6,7 +6,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
@@ -39,7 +38,7 @@
                 <TextField fx:id="txtNombre" promptText="Ej. Andrés Centeno" styleClass="campo" />
 
                 <Label styleClass="etiqueta" text="Correo" />
-                <TextField fx:id="txtCorreo" promptText="Ej. nombre@uamv.edu.ni" styleClass="campo" />
+                <TextField fx:id="txtCorreo" promptText="Ej. nombre@gmail.com" styleClass="campo" />
 
                 <Label styleClass="etiqueta" text="Usuario" />
                 <TextField fx:id="txtUsuario" promptText="Letras, números, punto o guion bajo" styleClass="campo" />
@@ -58,18 +57,6 @@
                                 <PasswordField fx:id="txtConfirmar" onAction="#handleRegistrar" promptText="Repite la contraseña" styleClass="campo" />
                             </children>
                         </VBox>
-                    </children>
-                </HBox>
-
-                <Label styleClass="etiqueta" text="Soy...">
-                    <VBox.margin>
-                        <Insets top="4.0" />
-                    </VBox.margin>
-                </Label>
-                <HBox spacing="10.0">
-                    <children>
-                        <ToggleButton fx:id="tglDocente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="opcion-rol" text="Docente" HBox.hgrow="ALWAYS" />
-                        <ToggleButton fx:id="tglEstudiante" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="opcion-rol" text="Estudiante de investigación" HBox.hgrow="ALWAYS" />
                     </children>
                 </HBox>
 

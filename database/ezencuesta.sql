@@ -8,15 +8,13 @@
 --        src/main/resources/com/tuempresa/ezencuestafx/db.properties
 -- =====================================================================
 
--- Usuarios del sistema (docentes y estudiantes de investigación)
+-- Usuarios del sistema
 CREATE TABLE IF NOT EXISTS usuarios (
     id               SERIAL PRIMARY KEY,
     nombre_completo  VARCHAR(120) NOT NULL,
     correo           VARCHAR(120) NOT NULL UNIQUE,
     usuario          VARCHAR(40)  NOT NULL UNIQUE,
     contrasena_hash  VARCHAR(200) NOT NULL,
-    rol              VARCHAR(30)  NOT NULL
-                     CHECK (rol IN ('DOCENTE', 'ESTUDIANTE_INVESTIGACION')),
     creado_en        TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

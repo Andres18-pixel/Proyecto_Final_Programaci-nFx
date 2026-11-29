@@ -3,7 +3,6 @@ package com.tuempresa.ezencuestafx.controller;
 import com.tuempresa.ezencuestafx.HelloApplication;
 import com.tuempresa.ezencuestafx.db.Conexion;
 import com.tuempresa.ezencuestafx.db.UsuarioDAO;
-import com.tuempresa.ezencuestafx.model.Rol;
 import com.tuempresa.ezencuestafx.util.Animaciones;
 import com.tuempresa.ezencuestafx.util.Navegacion;
 import javafx.application.Platform;
@@ -12,8 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
@@ -39,28 +36,13 @@ public class SignupController {
     @FXML private TextField txtUsuario;
     @FXML private PasswordField txtContrasena;
     @FXML private PasswordField txtConfirmar;
-    @FXML private ToggleButton tglDocente;
-    @FXML private ToggleButton tglEstudiante;
     @FXML private Label lblMensaje;
     @FXML private Button btnRegistrar;
 
-    private final ToggleGroup grupoRol = new ToggleGroup();
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     @FXML
     public void initialize() {
-        tglDocente.setToggleGroup(grupoRol);
-        tglEstudiante.setToggleGroup(grupoRol);
-        tglDocente.setUserData(Rol.DOCENTE);
-        tglEstudiante.setUserData(Rol.ESTUDIANTE_INVESTIGACION);
-
-        // Evita que el usuario deje ningún rol marcado al volver a hacer clic en el seleccionado
-        grupoRol.selectedToggleProperty().addListener((obs, anterior, nuevo) -> {
-            if (nuevo == null && anterior != null) {
-                anterior.setSelected(true);
-            }
-        });
-
         Animaciones.aparecer(tarjeta, 150);
         Animaciones.flotar(burbuja1, 40, 30, 6);
         Animaciones.flotar(burbuja2, -50, -35, 8);
@@ -103,12 +85,6 @@ public class SignupController {
             txtConfirmar.requestFocus();
             return;
         }
-        if (grupoRol.getSelectedToggle() == null) {
-            mostrarError("Elige si eres Docente o Estudiante de investigación.");
-            return;
-        }
-        Rol rol = (Rol) grupoRol.getSelectedToggle().getUserData();
-
         try {
             if (usuarioDAO.existeUsuario(usuario)) {
                 mostrarError("El usuario \"" + usuario + "\" ya está en uso. Prueba con otro.");
@@ -121,7 +97,7 @@ public class SignupController {
                 return;
             }
 
-            usuarioDAO.registrar(nombre, correo, usuario, contrasena, rol);
+            usuarioDAO.registrar(nombre, correo, usuario, contrasena);
 
             LoginController login = Navegacion.cambiarPantalla(ventana(), "login-view.fxml",
                     "ezEncuestaFX - Iniciar sesión", HelloApplication.ANCHO_AUTH, HelloApplication.ALTO_AUTH);

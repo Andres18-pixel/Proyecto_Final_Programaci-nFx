@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reporte: resumen de las encuestas guardadas por el usuario (columnas armadas con staticText y textField) -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="resumen_encuestas" pageWidth="612" pageHeight="792" columnWidth="532" leftMargin="40" rightMargin="40" topMargin="36" bottomMargin="36" whenNoDataType="AllSectionsNoDetail">
+	<parameter name="USUARIO_ID" class="java.lang.Integer"/>
+	<parameter name="USUARIO_NOMBRE" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT e.titulo,
+       e.creada_en,
+       e.actualizada_en,
+       COUNT(ep.pregunta_id) AS total_preguntas,
+       COUNT(ep.pregunta_id) FILTER (WHERE ep.obligatoria) AS obligatorias
+FROM encuestas e
+LEFT JOIN encuesta_preguntas ep ON ep.encuesta_id = e.id
+WHERE e.usuario_id = $P{USUARIO_ID}
+GROUP BY e.id, e.titulo, e.creada_en, e.actualizada_en
+ORDER BY e.actualizada_en DESC]]>
+	</queryString>
+	<field name="titulo" class="java.lang.String"/>
+	<field name="creada_en" class="java.sql.Timestamp"/>
+	<field name="actualizada_en" class="java.sql.Timestamp"/>
+	<field name="total_preguntas" class="java.lang.Long"/>
+	<field name="obligatorias" class="java.lang.Long"/>
+	<variable name="SUMA_PREGUNTAS" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_preguntas}]]></variableExpression>
+	</variable>
+	<title>
+		<band height="70" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="532" height="28" forecolor="#1E293B"/>
+				<textElement textAlignment="Center">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Resumen de mis encuestas]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="32" width="532" height="16" forecolor="#475569"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Usuario: " + $P{USUARIO_NOMBRE} + "     Fecha: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="58" width="532" height="1" forecolor="#2563EB"/>
+				<graphicElement>
+					<pen lineWidth="1.5"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="22">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="30" height="22" forecolor="#FFFFFF" backcolor="#1E293B"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[#]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="30" y="0" width="207" height="22" forecolor="#FFFFFF" backcolor="#1E293B"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<text><![CDATA[Título]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="237" y="0" width="90" height="22" forecolor="#FFFFFF" backcolor="#1E293B"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Creada]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="327" y="0" width="105" height="22" forecolor="#FFFFFF" backcolor="#1E293B"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Última modificación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="432" y="0" width="50" height="22" forecolor="#FFFFFF" backcolor="#1E293B"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Preguntas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="482" y="0" width="50" height="22" forecolor="#FFFFFF" backcolor="#1E293B"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Oblig.]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="30" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="30" y="0" width="207" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy HH:mm">
+				<reportElement x="237" y="0" width="90" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{creada_en}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy HH:mm">
+				<reportElement x="327" y="0" width="105" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{actualizada_en}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="432" y="0" width="50" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_preguntas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="482" y="0" width="50" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{obligatorias}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="19" width="532" height="1" forecolor="#E2E8F0"/>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20">
+			<textField>
+				<reportElement x="382" y="4" width="150" height="14" forecolor="#94A3B8"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="46">
+			<line>
+				<reportElement x="0" y="6" width="532" height="1" forecolor="#1E293B"/>
+			</line>
+			<textField>
+				<reportElement x="0" y="12" width="532" height="16"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total de encuestas guardadas: " + $V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="28" width="532" height="16"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total de preguntas en esas encuestas: " + ($V{SUMA_PREGUNTAS} == null ? 0 : $V{SUMA_PREGUNTAS})]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

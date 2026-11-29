@@ -12,6 +12,7 @@ import com.tuempresa.ezencuestafx.model.Usuario;
 import com.tuempresa.ezencuestafx.util.Animaciones;
 import com.tuempresa.ezencuestafx.util.Iconos;
 import com.tuempresa.ezencuestafx.util.Navegacion;
+import com.tuempresa.ezencuestafx.util.Reportes;
 import com.tuempresa.ezencuestafx.util.Sesion;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -96,6 +97,10 @@ public class EncuestaController {
     /** Posición de la pregunta / opción que se está arrastrando (-1 si no se arrastra nada). */
     private int indicePreguntaArrastrada = -1;
     private int indiceOpcionArrastrada = -1;
+    /** Para animar: la opción recién agregada, las tarjetas dibujadas y las preguntas con error. */
+    private String opcionRecienAgregada;
+    private final Map<Pregunta, VBox> tarjetasPorPregunta = new IdentityHashMap<>();
+    private final Set<Pregunta> preguntasConError = Collections.newSetFromMap(new IdentityHashMap<>());
 
     @FXML
     public void initialize() {
@@ -114,23 +119,25 @@ public class EncuestaController {
 
         cmbTipoPregunta.valueProperty().addListener((obs, oldTipo, nuevoTipo) -> {
             boolean requiereOpciones = (nuevoTipo == TipoPregunta.SELECCION_UNICA || nuevoTipo == TipoPregunta.SELECCION_MULTIPLE);
+            boolean yaSeVeia = boxOpcionesConfig.isVisible();
             boxOpcionesConfig.setVisible(requiereOpciones);
             boxOpcionesConfig.setManaged(requiereOpciones);
+            if (requiereOpciones && !yaSeVeia) {
+                Animaciones.aparecer(boxOpcionesConfig, 0);
+            }
         });
 
         Usuario usuario = Sesion.getUsuario();
         if (usuario != null) {
-            lblUsuario.setText(usuario.getPrimerNombre() + "  ·  " + usuario.getRol());
+            lblUsuario.setText(usuario.getPrimerNombre() + "  ·  Usuario");
             itemDatosUsuario.setText(usuario.getNombreCompleto() + " (" + usuario.getUsuario() + ")");
         }
 
-        Animaciones.efectoHover(btnAgregarPregunta);
-        Animaciones.efectoHover(btnUsarGuardada);
-        Animaciones.efectoHover(btnGuardar);
 
         // Preguntar por cambios sin guardar si cierran la ventana con la X
         txtTituloEncuesta.sceneProperty().addListener((obsEscena, escenaAnterior, escena) -> {
             if (escena != null) {
+                Animaciones.efectoEnBotones(escena.getRoot());
                 escena.windowProperty().addListener((obsVentana, anterior, ventana) -> {
                     if (ventana != null) {
                         ventana.setOnCloseRequest(evento -> {
@@ -152,7 +159,7 @@ public class EncuestaController {
         String opcion = txtNuevaOpcion.getText().trim();
 
         if (opcion.isEmpty()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Opción vacía", "Escribe el texto de la opción antes de añadirla.");
+            Animaciones.errorEnCampo(txtNuevaOpcion);
             return;
         }
 
@@ -164,6 +171,7 @@ public class EncuestaController {
             return;
         }
 
+        opcionRecienAgregada = opcion;
         opcionesTemporales.add(opcion);
         txtNuevaOpcion.clear();
         txtNuevaOpcion.requestFocus();
@@ -207,13 +215,15 @@ public class EncuestaController {
         boolean obligatoria = chkObligatoria.isSelected();
 
         if (enunciado.isEmpty()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Campo requerido", "Debes escribir el enunciado de la pregunta.");
+            Animaciones.errorEnCampo(txtEnunciado);
+            Animaciones.notificar(ventana(), "Escribe el enunciado de la pregunta", "error");
             return null;
         }
 
         boolean requiereOpciones = (tipo == TipoPregunta.SELECCION_UNICA || tipo == TipoPregunta.SELECCION_MULTIPLE);
         if (requiereOpciones && opcionesTemporales.size() < 2) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Faltan opciones", "Agrega al menos 2 opciones para preguntas de selección.");
+            Animaciones.errorEnCampo(txtNuevaOpcion);
+            Animaciones.notificar(ventana(), "Agrega al menos 2 opciones para preguntas de selección", "error");
             return null;
         }
 
@@ -317,6 +327,7 @@ public class EncuestaController {
 
     private void renderizarVistaPrevia() {
         contenedorPreguntasPreview.getChildren().clear();
+        tarjetasPorPregunta.clear();
 
         int numero = 1;
         int animadas = 0;
@@ -327,6 +338,10 @@ public class EncuestaController {
             if (p == preguntaEnEdicion) {
                 tarjeta.getStyleClass().add("en-edicion");
             }
+            if (preguntasConError.contains(p)) {
+                tarjeta.getStyleClass().add("con-error");
+            }
+            tarjetasPorPregunta.put(p, tarjeta);
 
             HBox header = new HBox(8);
             String textoObligatoria = p.isObligatoria() ? " *" : " (Opcional)";
@@ -412,6 +427,7 @@ public class EncuestaController {
         }
         boton.setTooltip(new Tooltip(ayuda));
         boton.setFocusTraversable(false);
+        Animaciones.efectoHover(boton, 1.15);
         return boton;
     }
 
@@ -568,6 +584,10 @@ public class EncuestaController {
             } else {
                 texto.setText(item);
                 setGraphic(caja);
+                if (item.equals(opcionRecienAgregada)) {
+                    opcionRecienAgregada = null;
+                    Animaciones.aparecer(caja, 0);
+                }
             }
         }
     }
@@ -621,6 +641,7 @@ public class EncuestaController {
         }
 
         StringBuilder errores = new StringBuilder();
+        preguntasConError.clear();
         int index = 1;
 
         for (Pregunta p : encuestaActual.getPreguntas()) {
@@ -638,6 +659,7 @@ public class EncuestaController {
             }
 
             if (mensaje != null) {
+                preguntasConError.add(p);
                 errores.append("- La pregunta #").append(index)
                         .append(" (\"").append(p.getEnunciado()).append("\") ")
                         .append(mensaje).append('\n');
@@ -646,10 +668,27 @@ public class EncuestaController {
             index++;
         }
 
+        // Animación: las preguntas con problemas se sacuden y quedan en rojo;
+        // si todo está bien, se iluminan en verde una tras otra.
+        tarjetasPorPregunta.values().forEach(t -> t.getStyleClass().remove("con-error"));
+        int orden = 0;
+        for (Pregunta p : encuestaActual.getPreguntas()) {
+            VBox tarjeta = tarjetasPorPregunta.get(p);
+            if (tarjeta == null) {
+                continue;
+            }
+            if (preguntasConError.contains(p)) {
+                tarjeta.getStyleClass().add("con-error");
+                Animaciones.sacudir(tarjeta);
+            } else if (errores.length() == 0) {
+                Animaciones.marcarTemporalmente(tarjeta, "validada", 90.0 * orden++, 1400);
+            }
+        }
+
         if (errores.length() > 0) {
             mostrarAlerta(Alert.AlertType.ERROR, "Validación Fallida", "Se encontraron los siguientes problemas:\n\n" + errores);
         } else {
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Validación Exitosa", "¡Todas las reglas de la encuesta se cumplieron correctamente!");
+            Animaciones.notificar(ventana(), "¡Todas las reglas de la encuesta se cumplen!", "exito");
         }
     }
 
@@ -676,6 +715,7 @@ public class EncuestaController {
     @FXML
     private void handleLimpiarRespuestas() {
         controlesRespuesta.clear();
+        preguntasConError.clear();
         renderizarVistaPrevia();
     }
 
@@ -698,6 +738,7 @@ public class EncuestaController {
             dialogo.setTitle("Banco de preguntas - Reutilizar");
             Scene escena = new Scene(raiz);
             Navegacion.aplicarEstilos(escena);
+            Animaciones.efectoEnBotones(raiz);
             dialogo.setScene(escena);
             Animaciones.fundidoEntrada(raiz, 250);
             dialogo.showAndWait();
@@ -713,6 +754,9 @@ public class EncuestaController {
             marcarCambios();
             renderizarVistaPrevia();
             Animaciones.resaltar(lblContador);
+            Animaciones.notificar(ventana(), elegidas.size() == 1
+                    ? "Se agregó 1 pregunta desde tu banco"
+                    : "Se agregaron " + elegidas.size() + " preguntas desde tu banco", "info");
         } catch (IOException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el banco de preguntas:\n" + e.getMessage());
         }
@@ -723,9 +767,7 @@ public class EncuestaController {
     @FXML
     private void handleGuardarEncuesta() {
         if (guardarEncuesta()) {
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Encuesta guardada",
-                    "\"" + encuestaActual.getTitulo().trim() + "\" se guardó correctamente.\n"
-                            + "Sus preguntas quedaron en tu banco para reutilizarlas en otras encuestas.");
+            Animaciones.notificar(ventana(), "✓  \"" + encuestaActual.getTitulo().trim() + "\" se guardó correctamente", "exito");
         }
     }
 
@@ -882,6 +924,56 @@ public class EncuestaController {
         }
     }
 
+    // ==================== REPORTES (JASPERREPORTS) ====================
+
+    @FXML
+    private void handleReporteEncuesta() {
+        if (!Sesion.activa()) {
+            return;
+        }
+        if (encuestaActual.getPreguntas().isEmpty()) {
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Encuesta vacía",
+                    "Agrega al menos una pregunta para generar el reporte.");
+            return;
+        }
+        // El reporte lee la encuesta desde PostgreSQL, así que debe estar guardada
+        if (encuestaActual.getId() == null || cambiosSinGuardar) {
+            Alert pregunta = new Alert(Alert.AlertType.CONFIRMATION,
+                    "Para generar el reporte, primero hay que guardar la encuesta. ¿Guardarla ahora?",
+                    ButtonType.OK, ButtonType.CANCEL);
+            pregunta.setTitle("Guardar encuesta");
+            pregunta.setHeaderText(null);
+            pregunta.initOwner(ventana());
+            if (pregunta.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK || !guardarEncuesta()) {
+                return;
+            }
+        }
+        generarReporte("encuesta.jrxml",
+                Map.of("ENCUESTA_ID", encuestaActual.getId()),
+                "Reporte - " + encuestaActual.getTitulo());
+    }
+
+    @FXML
+    private void handleReporteResumen() {
+        if (!Sesion.activa()) {
+            return;
+        }
+        Usuario usuario = Sesion.getUsuario();
+        generarReporte("resumen_encuestas.jrxml",
+                Map.of("USUARIO_ID", usuario.getId(), "USUARIO_NOMBRE", usuario.getNombreCompleto()),
+                "Reporte - Resumen de mis encuestas");
+    }
+
+    private void generarReporte(String archivo, Map<String, Object> parametros, String titulo) {
+        try {
+            Reportes.mostrar(archivo, parametros, titulo);
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Base de datos", Conexion.mensajeAmigable(e));
+        } catch (Exception e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Reporte", "No se pudo generar el reporte:\n" + e.getMessage());
+        }
+    }
+
     // ==================== CUENTA Y AYUDA ====================
 
     @FXML
@@ -944,7 +1036,7 @@ public class EncuestaController {
         if (archivo != null) {
             try {
                 exportarWord(archivo);
-                mostrarAlerta(Alert.AlertType.INFORMATION, "Exportación exitosa", "Documento guardado en:\n" + archivo.getAbsolutePath());
+                Animaciones.notificar(ventana(), "✓  Documento Word guardado: " + archivo.getName(), "exito");
             } catch (IOException e) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo guardar el archivo:\n" + e.getMessage());
             }

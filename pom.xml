@@ -20,6 +20,12 @@
             <artifactId>poi-ooxml</artifactId>
             <version>5.3.0</version>
         </dependency>
+        <!-- JasperReports: genera los reportes (.jrxml) y los muestra en JasperViewer -->
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports</artifactId>
+            <version>6.21.3</version>
+        </dependency>
         <!-- Driver JDBC para conectarse a PostgreSQL -->
         <dependency>
             <groupId>org.postgresql</groupId>

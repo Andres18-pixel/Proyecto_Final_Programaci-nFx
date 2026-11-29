@@ -15,7 +15,7 @@ Aplicación de escritorio desarrollada en **JavaFX** para la creación, validaci
 * **Reglas de Obligatoriedad:** Cada pregunta puede marcarse como **obligatoria** (`*`) o **opcional**.
 * **Vista Previa Interactiva y Simulador de Validación:** Renderiza la encuesta al instante en el panel derecho y permite ejecutar pruebas de validación para verificar que ninguna pregunta obligatoria quede sin responder.
 * **Exportación a Word (`.docx`):** Genera automáticamente un documento con formato limpio, fecha de creación, indicadores visuales de obligatoriedad y espacios estructurados para cada tipo de respuesta, nombrando el archivo según el título de la encuesta.
-* **Inicio de sesión y registro:** Cada persona crea su cuenta como **Docente** o **Estudiante de investigación**. Las contraseñas se guardan cifradas (PBKDF2), nunca en texto plano.
+* **Inicio de sesión y registro:** Cada persona crea su propia cuenta de usuario. Las contraseñas se guardan cifradas (PBKDF2), nunca en texto plano.
 * **Base de datos PostgreSQL:** Las encuestas, sus preguntas y los usuarios se guardan en PostgreSQL.
 * **Banco de preguntas (reutilizar preguntas):** Toda pregunta que creas queda guardada en tu banco. Desde *Preguntas > Usar una pregunta que ya tenía* (o `Ctrl+B`) puedes buscarla, filtrarla por tipo, ver en qué encuestas la usaste y agregarla de nuevo a otra encuesta.
 * **Menús:** *Archivo* (nueva, abrir, guardar, exportar, salir), *Preguntas* (banco, validar, limpiar), *Cuenta* (cerrar sesión) y *Ayuda*, con atajos de teclado.
@@ -51,7 +51,7 @@ ezEncuestaFX/
         │       ├── HelloApplication.java          # Abre la ventana empezando por el login
         │       ├── controller/
         │       │   ├── LoginController.java       # Inicio de sesión
-        │       │   ├── SignupController.java      # Registro (Docente / Estudiante de investigación)
+        │       │   ├── SignupController.java      # Registro de usuarios
         │       │   ├── EncuestaController.java    # Constructor, menús, guardar/abrir y exportación Word
         │       │   └── BancoPreguntasController.java # Reutilizar preguntas guardadas
         │       ├── db/                            # Conexión a PostgreSQL y DAOs
@@ -90,7 +90,7 @@ ezEncuestaFX/
 
 | Tabla | Para qué sirve |
 | :--- | :--- |
-| `usuarios` | Cuentas (nombre, correo, usuario, contraseña cifrada, rol) |
+| `usuarios` | Cuentas (nombre, correo, usuario, contraseña cifrada) |
 | `preguntas` | Banco de preguntas de cada usuario |
 | `opciones_pregunta` | Opciones de las preguntas de selección |
 | `encuestas` | Encuestas guardadas por cada usuario |

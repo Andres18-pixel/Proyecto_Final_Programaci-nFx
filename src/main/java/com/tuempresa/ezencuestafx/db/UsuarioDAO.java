@@ -1,6 +1,5 @@
 package com.tuempresa.ezencuestafx.db;
 
-import com.tuempresa.ezencuestafx.model.Rol;
 import com.tuempresa.ezencuestafx.model.Usuario;
 
 import java.sql.Connection;
@@ -15,7 +14,7 @@ public class UsuarioDAO {
      * @return el usuario si las credenciales son correctas, o null si no lo son.
      */
     public Usuario autenticar(String usuarioOCorreo, String contrasena) throws SQLException {
-        String sql = "SELECT id, nombre_completo, correo, usuario, contrasena_hash, rol "
+        String sql = "SELECT id, nombre_completo, correo, usuario, contrasena_hash "
                 + "FROM usuarios WHERE LOWER(usuario) = LOWER(?) OR LOWER(correo) = LOWER(?)";
         try (Connection con = Conexion.obtener();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -27,8 +26,7 @@ public class UsuarioDAO {
                             rs.getInt("id"),
                             rs.getString("nombre_completo"),
                             rs.getString("correo"),
-                            rs.getString("usuario"),
-                            Rol.valueOf(rs.getString("rol")));
+                            rs.getString("usuario"));
                 }
             }
         }
@@ -43,17 +41,16 @@ public class UsuarioDAO {
         return existe("SELECT 1 FROM usuarios WHERE LOWER(correo) = LOWER(?)", correo);
     }
 
-    public void registrar(String nombreCompleto, String correo, String usuario, String contrasena, Rol rol)
+    public void registrar(String nombreCompleto, String correo, String usuario, String contrasena)
             throws SQLException {
-        String sql = "INSERT INTO usuarios (nombre_completo, correo, usuario, contrasena_hash, rol) "
-                + "VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO usuarios (nombre_completo, correo, usuario, contrasena_hash) "
+                + "VALUES (?, ?, ?, ?)";
         try (Connection con = Conexion.obtener();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, nombreCompleto);
             ps.setString(2, correo);
             ps.setString(3, usuario);
             ps.setString(4, Seguridad.generarHash(contrasena));
-            ps.setString(5, rol.name());
             ps.executeUpdate();
         }
     }

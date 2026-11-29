@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reporte: encuesta lista para imprimir (una pregunta por fila del detalle) -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="encuesta" pageWidth="612" pageHeight="792" columnWidth="532" leftMargin="40" rightMargin="40" topMargin="36" bottomMargin="36" whenNoDataType="AllSectionsNoDetail">
+	<parameter name="ENCUESTA_ID" class="java.lang.Integer"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT e.titulo,
+       u.nombre_completo AS autor,
+       ep.orden,
+       p.enunciado,
+       p.tipo,
+       ep.obligatoria,
+       COALESCE((SELECT string_agg(CASE WHEN p.tipo = 'SELECCION_MULTIPLE' THEN '[   ]  ' ELSE '(   )  ' END || op.texto,
+                                   E'\n' ORDER BY op.orden)
+                 FROM opciones_pregunta op
+                 WHERE op.pregunta_id = p.id), '') AS opciones
+FROM encuestas e
+JOIN usuarios u ON u.id = e.usuario_id
+JOIN encuesta_preguntas ep ON ep.encuesta_id = e.id
+JOIN preguntas p ON p.id = ep.pregunta_id
+WHERE e.id = $P{ENCUESTA_ID}
+ORDER BY ep.orden]]>
+	</queryString>
+	<field name="titulo" class="java.lang.String"/>
+	<field name="autor" class="java.lang.String"/>
+	<field name="orden" class="java.lang.Integer"/>
+	<field name="enunciado" class="java.lang.String"/>
+	<field name="tipo" class="java.lang.String"/>
+	<field name="obligatoria" class="java.lang.Boolean"/>
+	<field name="opciones" class="java.lang.String"/>
+	<title>
+		<band height="96" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="532" height="30" forecolor="#1E293B"/>
+				<textElement textAlignment="Center">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="0" y="34" width="532" height="16" forecolor="#475569"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Elaborada por: " + $F{autor} + "     Fecha: " + new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="56" width="532" height="16" forecolor="#64748B"/>
+				<textElement textAlignment="Center">
+					<font size="9" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Las preguntas marcadas con * son obligatorias.]]></text>
+			</staticText>
+			<line>
+				<reportElement positionType="Float" x="0" y="82" width="532" height="1" forecolor="#2563EB"/>
+				<graphicElement>
+					<pen lineWidth="1.5"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<detail>
+		<band height="62" splitType="Prevent">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="6" width="532" height="18" forecolor="#0F172A"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{orden} + ". " + $F{enunciado} + ($F{obligatoria} ? "  *" : "")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="16" y="28" width="516" height="18" forecolor="#334155"/>
+				<textElement>
+					<font size="11"/>
+					<paragraph lineSpacing="1_1_2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo}.equals("TEXTO") ? "Respuesta: ______________________________________________________"
+: $F{tipo}.equals("NUMERICA") ? "Respuesta (solo números): ____________________"
+: ($F{tipo}.equals("SELECCION_UNICA") ? "Marque una opción:\n" : "Marque una o varias opciones:\n") + $F{opciones}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24">
+			<line>
+				<reportElement x="0" y="2" width="532" height="1" forecolor="#CBD5E1"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="6" width="300" height="14" forecolor="#94A3B8"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Generado con ezEncuestaFX]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="382" y="6" width="110" height="14" forecolor="#94A3B8"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de "]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="492" y="6" width="40" height="14" forecolor="#94A3B8"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

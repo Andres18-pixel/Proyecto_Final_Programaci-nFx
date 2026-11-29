@@ -31,6 +31,12 @@
                                 <MenuItem mnemonicParsing="false" onAction="#handleLimpiarRespuestas" text="Limpiar respuestas de la vista previa" />
                             </items>
                         </Menu>
+                        <Menu mnemonicParsing="false" text="Reportes">
+                            <items>
+                                <MenuItem accelerator="Shortcut+P" mnemonicParsing="false" onAction="#handleReporteEncuesta" text="Encuesta actual (para imprimir)" />
+                                <MenuItem accelerator="Shortcut+R" mnemonicParsing="false" onAction="#handleReporteResumen" text="Resumen de mis encuestas" />
+                            </items>
+                        </Menu>
                         <Menu fx:id="menuCuenta" mnemonicParsing="false" text="Cuenta">
                             <items>
                                 <MenuItem fx:id="itemDatosUsuario" disable="true" mnemonicParsing="false" text="Usuario" />
