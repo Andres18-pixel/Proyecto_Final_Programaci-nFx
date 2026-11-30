@@ -25,8 +25,11 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+
+import com.tuempresa.ezencuestafx.service.GeminiPreguntaService;
 
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
@@ -60,6 +63,7 @@ public class BancoPreguntasController {
 
     @FXML private Label lblResumen;
     @FXML private Button btnEliminar;
+    @FXML private Button btnGenerarIA;
     @FXML private Button btnAgregar;
 
     private final PreguntaDAO preguntaDAO = new PreguntaDAO();
@@ -209,6 +213,71 @@ public class BancoPreguntasController {
     private void handleCancelar() {
         seleccionadas.clear();
         cerrar();
+    }
+
+    @FXML
+    private void handleGenerarIA() {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Generar preguntas con IA");
+        dialog.setHeaderText("Generación automática de preguntas con Gemini");
+        dialog.setContentText("Escribe el tema para las preguntas (ej. Clima laboral):");
+        if (raiz.getScene() != null) {
+            dialog.initOwner(ventana());
+        }
+
+        dialog.showAndWait().ifPresent(tema -> {
+            if (tema.trim().isEmpty()) {
+                mostrarAlerta(Alert.AlertType.WARNING, "Tema vacío", "Debes ingresar un tema válido.");
+                return;
+            }
+
+            btnGenerarIA.setDisable(true);
+            String textoOriginal = btnGenerarIA.getText();
+            btnGenerarIA.setText("Generando...");
+
+            javafx.concurrent.Task<List<Pregunta>> task = new javafx.concurrent.Task<>() {
+                @Override
+                protected List<Pregunta> call() throws Exception {
+                    GeminiPreguntaService service = new GeminiPreguntaService();
+                    return service.generarPreguntas(tema.trim());
+                }
+            };
+
+            task.setOnSucceeded(e -> {
+                btnGenerarIA.setDisable(false);
+                btnGenerarIA.setText(textoOriginal);
+                List<Pregunta> generadas = task.getValue();
+                if (generadas == null || generadas.isEmpty()) {
+                    mostrarAlerta(Alert.AlertType.INFORMATION, "Sin resultados", "La IA no devolvió preguntas.");
+                    return;
+                }
+
+                int guardadas = 0;
+                try {
+                    int usuarioId = Sesion.getUsuario().getId();
+                    for (Pregunta p : generadas) {
+                        preguntaDAO.guardarEnBanco(usuarioId, p);
+                        guardadas++;
+                    }
+                    todas.setAll(preguntaDAO.listarBanco(usuarioId));
+                    actualizarResumen();
+                    mostrarAlerta(Alert.AlertType.INFORMATION, "Preguntas generadas",
+                            "Se han generado y guardado exitosamente " + guardadas + " preguntas sobre \"" + tema + "\".");
+                } catch (SQLException ex) {
+                    mostrarAlerta(Alert.AlertType.ERROR, "Base de datos", Conexion.mensajeAmigable(ex));
+                }
+            });
+
+            task.setOnFailed(e -> {
+                btnGenerarIA.setDisable(false);
+                btnGenerarIA.setText(textoOriginal);
+                Throwable ex = task.getException();
+                String msg = ex != null ? ex.getMessage() : "Error desconocido";
+                mostrarAlerta(Alert.AlertType.ERROR, "Error de IA", "No se pudieron generar las preguntas:\n" + msg);
+            });
+
+            new Thread(task).start();
+        });
     }
 
     private void aplicarFiltro() {

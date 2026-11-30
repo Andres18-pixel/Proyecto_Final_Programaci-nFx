@@ -68,6 +68,7 @@
             <children>
                 <Label fx:id="lblResumen" maxWidth="1.7976931348623157E308" style="-fx-text-fill: #64748B;" text="0 preguntas" HBox.hgrow="ALWAYS" />
                 <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#handleEliminar" style="-fx-background-color: transparent; -fx-text-fill: #DC2626; -fx-cursor: hand;" text="Eliminar del banco" />
+                <Button fx:id="btnGenerarIA" mnemonicParsing="false" onAction="#handleGenerarIA" text="Generar con IA" />
                 <Button mnemonicParsing="false" onAction="#handleCancelar" text="Cancelar" />
                 <Button fx:id="btnAgregar" defaultButton="true" mnemonicParsing="false" onAction="#handleAgregar" styleClass="boton-primario" text="Agregar a la encuesta" />
             </children>
