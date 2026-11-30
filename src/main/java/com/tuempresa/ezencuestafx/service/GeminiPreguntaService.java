@@ -18,7 +18,7 @@ import java.util.List;
 
 public class GeminiPreguntaService {
 
-    private static final String MODEL_NAME = "gemini-3.8-flash";
+    private static final String MODEL_NAME = "gemini-3.5-flash-lite";
     private static final String API_URL = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME + ":generateContent";
     private final HttpClient httpClient;
     private final Gson gson;

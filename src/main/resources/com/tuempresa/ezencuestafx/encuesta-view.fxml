@@ -127,7 +127,7 @@
                                     </padding>
                                 </Button>
                                 <Button fx:id="btnCancelarEdicion" managed="false" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleCancelarEdicion" text="Cancelar edición" visible="false" />
-                                <Button fx:id="btnUsarGuardada" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleUsarPreguntaGuardada" styleClass="boton-secundario" text="Usar una pregunta que ya tenía (banco de preguntas)">
+                                <Button fx:id="btnUsarGuardada" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleUsarPreguntaGuardada" styleClass="boton-secundario" text="Explorar preguntas guardadas / Generar con IA">
                                     <padding>
                                         <Insets bottom="10.0" top="10.0" />
                                     </padding>
