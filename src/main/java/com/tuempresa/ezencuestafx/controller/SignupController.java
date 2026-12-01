@@ -5,6 +5,7 @@ import com.tuempresa.ezencuestafx.db.Conexion;
 import com.tuempresa.ezencuestafx.db.UsuarioDAO;
 import com.tuempresa.ezencuestafx.util.Animaciones;
 import com.tuempresa.ezencuestafx.util.Navegacion;
+import com.tuempresa.ezencuestafx.util.VerContrasena;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -36,6 +37,10 @@ public class SignupController {
     @FXML private TextField txtUsuario;
     @FXML private PasswordField txtContrasena;
     @FXML private PasswordField txtConfirmar;
+    @FXML private TextField txtContrasenaVisible;
+    @FXML private TextField txtConfirmarVisible;
+    @FXML private Button txtContrasenaOjo;
+    @FXML private Button txtConfirmarOjo;
     @FXML private Label lblMensaje;
     @FXML private Button btnRegistrar;
 
@@ -49,6 +54,8 @@ public class SignupController {
         Animaciones.flotar(burbuja3, -25, 40, 5);
         Animaciones.flotar(burbuja4, 30, -25, 7);
         Animaciones.efectoHover(btnRegistrar);
+        VerContrasena.configurar(txtContrasena, txtContrasenaVisible, txtContrasenaOjo);
+        VerContrasena.configurar(txtConfirmar, txtConfirmarVisible, txtConfirmarOjo);
         Platform.runLater(txtNombre::requestFocus);
     }
 

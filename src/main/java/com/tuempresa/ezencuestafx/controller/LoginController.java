@@ -7,6 +7,7 @@ import com.tuempresa.ezencuestafx.model.Usuario;
 import com.tuempresa.ezencuestafx.util.Animaciones;
 import com.tuempresa.ezencuestafx.util.Navegacion;
 import com.tuempresa.ezencuestafx.util.Sesion;
+import com.tuempresa.ezencuestafx.util.VerContrasena;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -32,6 +33,8 @@ public class LoginController {
 
     @FXML private TextField txtUsuario;
     @FXML private PasswordField txtContrasena;
+    @FXML private TextField txtContrasenaVisible;
+    @FXML private Button txtContrasenaOjo;
     @FXML private Label lblMensaje;
     @FXML private Button btnIngresar;
 
@@ -45,6 +48,7 @@ public class LoginController {
         Animaciones.flotar(burbuja3, -25, 40, 5);
         Animaciones.flotar(burbuja4, 30, -25, 7);
         Animaciones.efectoHover(btnIngresar);
+        VerContrasena.configurar(txtContrasena, txtContrasenaVisible, txtContrasenaOjo);
         Platform.runLater(txtUsuario::requestFocus);
     }
 
@@ -52,7 +56,13 @@ public class LoginController {
     public void prellenarUsuario(String usuario) {
         txtUsuario.setText(usuario);
         mostrarMensaje("¡Cuenta creada! Ahora escribe tu contraseña para entrar.", false);
-        Platform.runLater(txtContrasena::requestFocus);
+        Platform.runLater(() -> VerContrasena.campoActivo(txtContrasena, txtContrasenaVisible).requestFocus());
+    }
+
+    /** Enter en el usuario o correo: pasa al campo de contraseña. */
+    @FXML
+    private void handleIrAContrasena() {
+        VerContrasena.campoActivo(txtContrasena, txtContrasenaVisible).requestFocus();
     }
 
     @FXML
@@ -69,7 +79,7 @@ public class LoginController {
             Usuario encontrado = usuarioDAO.autenticar(usuario, contrasena);
             if (encontrado == null) {
                 txtContrasena.clear();
-                txtContrasena.requestFocus();
+                VerContrasena.campoActivo(txtContrasena, txtContrasenaVisible).requestFocus();
                 mostrarError("Usuario o contraseña incorrectos.");
                 return;
             }

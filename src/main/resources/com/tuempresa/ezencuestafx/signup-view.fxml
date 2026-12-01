@@ -48,13 +48,33 @@
                         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
                             <children>
                                 <Label styleClass="etiqueta" text="Contraseña" />
-                                <PasswordField fx:id="txtContrasena" promptText="Mínimo 6 caracteres" styleClass="campo" />
+                                <StackPane>
+                                    <children>
+                                        <PasswordField fx:id="txtContrasena" promptText="Mínimo 6 caracteres" styleClass="campo-ojo" />
+                                        <TextField fx:id="txtContrasenaVisible" promptText="Mínimo 6 caracteres" styleClass="campo-ojo" visible="false" />
+                                        <Button fx:id="txtContrasenaOjo" mnemonicParsing="false" styleClass="boton-ojo" StackPane.alignment="CENTER_RIGHT">
+                                            <StackPane.margin>
+                                                <Insets right="6.0" />
+                                            </StackPane.margin>
+                                        </Button>
+                                    </children>
+                                </StackPane>
                             </children>
                         </VBox>
                         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
                             <children>
                                 <Label styleClass="etiqueta" text="Confirmar contraseña" />
-                                <PasswordField fx:id="txtConfirmar" onAction="#handleRegistrar" promptText="Repite la contraseña" styleClass="campo" />
+                                <StackPane>
+                                    <children>
+                                        <PasswordField fx:id="txtConfirmar" onAction="#handleRegistrar" promptText="Repite la contraseña" styleClass="campo-ojo" />
+                                        <TextField fx:id="txtConfirmarVisible" onAction="#handleRegistrar" promptText="Repite la contraseña" styleClass="campo-ojo" visible="false" />
+                                        <Button fx:id="txtConfirmarOjo" mnemonicParsing="false" styleClass="boton-ojo" StackPane.alignment="CENTER_RIGHT">
+                                            <StackPane.margin>
+                                                <Insets right="6.0" />
+                                            </StackPane.margin>
+                                        </Button>
+                                    </children>
+                                </StackPane>
                             </children>
                         </VBox>
                     </children>

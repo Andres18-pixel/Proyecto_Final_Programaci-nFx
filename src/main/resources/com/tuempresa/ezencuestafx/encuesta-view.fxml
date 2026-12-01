@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="720.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tuempresa.ezencuestafx.controller.EncuestaController">
+<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="ez-raiz" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tuempresa.ezencuestafx.controller.EncuestaController">
     <top>
         <VBox BorderPane.alignment="CENTER">
             <children>
@@ -52,88 +52,77 @@
                     </menus>
                 </MenuBar>
 
-                <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #1E293B;">
+                <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="ez-encabezado">
                     <padding>
                         <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
                     </padding>
                     <children>
-                        <Label text="Constructor de Encuestas" textFill="WHITE">
-                            <font>
-                                <Font name="System Bold" size="18.0" />
-                            </font>
-                        </Label>
+                        <Label styleClass="ez-titulo-app" text="Constructor de Encuestas" />
                         <Separator orientation="VERTICAL" />
-                        <Label text="Título:" textFill="#CBD5E1" />
-                        <TextField fx:id="txtTituloEncuesta" prefWidth="320.0" promptText="Ej. Encuesta de Satisfacción" text="Nueva Encuesta" />
+                        <Label styleClass="ez-etiqueta-clara" text="Título:" />
+                        <TextField fx:id="txtTituloEncuesta" prefWidth="320.0" styleClass="ez-campo-titulo" promptText="Ej. Encuesta de Satisfacción" text="Nueva Encuesta" />
                         <Label fx:id="lblEstado" styleClass="estado-sin-guardar" text="Sin guardar" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Label fx:id="lblUsuario" styleClass="chip-usuario" text="Usuario" />
-                        <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardarEncuesta" style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Guardar" />
+                        <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardarEncuesta" styleClass="ez-boton-guardar" text="Guardar" />
                     </children>
                 </HBox>
             </children>
         </VBox>
     </top>
     <center>
-        <SplitPane dividerPositions="0.42" BorderPane.alignment="CENTER">
+        <SplitPane dividerPositions="0.42" styleClass="ez-split" BorderPane.alignment="CENTER">
             <items>
                 <!-- PANEL IZQUIERDO: CONFIGURACIÓN DE PREGUNTA -->
-                <ScrollPane fitToWidth="true" style="-fx-background-color: #F8FAFC; -fx-background: #F8FAFC;">
+                <ScrollPane fitToWidth="true" styleClass="ez-panel-izq">
                     <content>
-                        <VBox spacing="12.0" style="-fx-background-color: #F8FAFC;">
+                        <VBox spacing="12.0" styleClass="ez-form">
                             <padding>
                                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                             </padding>
                             <children>
-                                <Label fx:id="lblTituloFormulario" text="1. Configurar Nueva Pregunta" textFill="#0F172A">
-                                    <font>
-                                        <Font name="System Bold" size="15.0" />
-                                    </font>
-                                </Label>
+                                <Label fx:id="lblTituloFormulario" styleClass="ez-seccion-titulo" text="1. Configurar Nueva Pregunta" />
+                                <Label styleClass="ez-subtitulo" text="Escribe la pregunta, elige el tipo de respuesta y agrégala a la vista previa." wrapText="true" />
                                 <Separator />
 
-                                <Label text="Enunciado de la pregunta:" />
+                                <Label styleClass="ez-etiqueta" text="Enunciado de la pregunta:" />
                                 <TextField fx:id="txtEnunciado" onAction="#handleAgregarPregunta" promptText="Escribe aquí tu pregunta..." />
 
-                                <Label text="Tipo de respuesta:" />
+                                <Label styleClass="ez-etiqueta" text="Tipo de respuesta:" />
                                 <ComboBox fx:id="cmbTipoPregunta" maxWidth="1.7976931348623157E308" />
 
                                 <CheckBox fx:id="chkObligatoria" mnemonicParsing="false" text="Pregunta obligatoria (No permitir dejar en blanco)" />
 
                                 <!-- CONTENEDOR DINÁMICO PARA OPCIONES DE SELECCIÓN -->
-                                <VBox fx:id="boxOpcionesConfig" managed="false" spacing="8.0" style="-fx-background-color: #E2E8F0; -fx-background-radius: 6;" visible="false">
+                                <VBox fx:id="boxOpcionesConfig" managed="false" spacing="8.0" styleClass="ez-caja-opciones" visible="false">
                                     <padding>
                                         <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
                                     </padding>
                                     <children>
-                                        <Label text="Opciones de respuesta:">
-                                            <font>
-                                                <Font name="System Bold" size="12.0" />
-                                            </font>
-                                        </Label>
+                                        <Label styleClass="ez-etiqueta" text="Opciones de respuesta:" />
                                         <HBox spacing="8.0">
                                             <children>
                                                 <TextField fx:id="txtNuevaOpcion" onAction="#handleAgregarOpcion" promptText="Texto de la opción..." HBox.hgrow="ALWAYS" />
-                                                <Button fx:id="btnAgregarOpcion" mnemonicParsing="false" onAction="#handleAgregarOpcion" style="-fx-background-color: #334155; -fx-text-fill: white;" text="+ Añadir" />
+                                                <Button fx:id="btnAgregarOpcion" mnemonicParsing="false" onAction="#handleAgregarOpcion" styleClass="ez-boton-oscuro" text="+ Añadir" />
                                             </children>
                                         </HBox>
                                         <ListView fx:id="lstOpciones" prefHeight="150.0" />
                                     </children>
                                 </VBox>
 
-                                <Button fx:id="btnAgregarPregunta" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAgregarPregunta" style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;" text="Agregar Pregunta a la Encuesta">
+                                <Button fx:id="btnAgregarPregunta" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAgregarPregunta" styleClass="ez-boton-primario" text="Agregar Pregunta a la Encuesta">
                                     <padding>
                                         <Insets bottom="10.0" top="10.0" />
                                     </padding>
                                 </Button>
-                                <Button fx:id="btnCancelarEdicion" managed="false" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleCancelarEdicion" text="Cancelar edición" visible="false" />
+                                <Button fx:id="btnCancelarEdicion" managed="false" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleCancelarEdicion" styleClass="ez-boton-gris" text="Cancelar edición" visible="false" />
                                 <Button fx:id="btnUsarGuardada" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleUsarPreguntaGuardada" styleClass="boton-secundario" text="Explorar preguntas guardadas / Generar con IA">
                                     <padding>
                                         <Insets bottom="10.0" top="10.0" />
                                     </padding>
                                 </Button>
                                 <Separator />
-                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleExportarWord" style="-fx-background-color: #7C3AED; -fx-text-fill: white; -fx-font-weight: bold;" text="Exportar a Word (.docx)">
+                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleExportarWord" styleClass="ez-boton-morado" text="Exportar a Word (.docx)">
                                     <padding>
                                         <Insets bottom="10.0" top="10.0" />
                                     </padding>
@@ -144,26 +133,31 @@
                 </ScrollPane>
 
                 <!-- PANEL DERECHO: VISTA PREVIA INTERACTIVA -->
-                <VBox spacing="12.0" style="-fx-background-color: #FFFFFF;">
+                <VBox spacing="12.0" styleClass="ez-panel-der">
                     <padding>
                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                     </padding>
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <children>
-                                <Label fx:id="lblPreviewTitulo" text="Nueva Encuesta" textFill="#0F172A" HBox.hgrow="ALWAYS">
-                                    <font>
-                                        <Font name="System Bold" size="16.0" />
-                                    </font>
-                                </Label>
-                                <Label fx:id="lblContador" text="(0 preguntas)" textFill="#64748B" />
-                                <Button fx:id="btnValidarEncuesta" mnemonicParsing="false" onAction="#handleValidarRespuestas" style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-weight: bold;" text="Probar Validación" />
-                                <Button mnemonicParsing="false" onAction="#handleLimpiarRespuestas" style="-fx-background-color: #64748B; -fx-text-fill: white;" text="Limpiar respuestas" />
+                                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="ez-mini-etiqueta" text="VISTA PREVIA" />
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <Label fx:id="lblPreviewTitulo" styleClass="ez-preview-titulo" text="Nueva Encuesta" />
+                                                <Label fx:id="lblContador" styleClass="ez-contador" text="(0 preguntas)" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                                <Button fx:id="btnValidarEncuesta" mnemonicParsing="false" onAction="#handleValidarRespuestas" styleClass="ez-boton-validar" text="Probar Validación" />
+                                <Button mnemonicParsing="false" onAction="#handleLimpiarRespuestas" styleClass="ez-boton-limpiar" text="Limpiar respuestas" />
                             </children>
                         </HBox>
                         <Separator />
 
-                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                        <ScrollPane fitToWidth="true" styleClass="ez-area-preview" VBox.vgrow="ALWAYS">
                             <content>
                                 <VBox fx:id="contenedorPreguntasPreview" spacing="15.0">
                                     <padding>

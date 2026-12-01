@@ -141,21 +141,23 @@
 }
 
 .tarjeta-pregunta {
-    -fx-background-color: #F8FAFC;
-    -fx-background-radius: 6;
-    -fx-border-color: #CBD5E1;
-    -fx-border-radius: 6;
-    -fx-border-width: 1;
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #2563EB;
+    -fx-border-width: 1 1 1 4;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.07), 10, 0, 0, 2);
 }
 
 .tarjeta-pregunta:hover {
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.15), 12, 0.1, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.22), 16, 0.1, 0, 4);
 }
 
 /* La pregunta que se está editando en el panel izquierdo */
 .tarjeta-pregunta.en-edicion {
     -fx-background-color: #EFF6FF;
     -fx-border-color: #2563EB;
+    -fx-border-width: 2 2 2 4;
 }
 
 /* Línea azul que indica dónde va a caer la pregunta que se arrastra */
@@ -258,8 +260,9 @@
 .boton-secundario {
     -fx-background-color: white;
     -fx-border-color: #2563EB;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
     -fx-text-fill: #2563EB;
     -fx-font-weight: bold;
     -fx-cursor: hand;
@@ -267,4 +270,494 @@
 
 .boton-secundario:hover {
     -fx-background-color: #EFF6FF;
+}
+
+/* =====================================================================
+   Constructor de encuestas: diseño visual (colores, tarjetas, botones)
+   ===================================================================== */
+
+.ez-raiz {
+    -fx-background-color: #E8EDF5;
+}
+
+/* ---------- Encabezado con degradado ---------- */
+.ez-encabezado {
+    -fx-background-color: linear-gradient(to right, #1E3A8A 0%, #2563EB 55%, #7C3AED 100%);
+    -fx-padding: 14 22;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.30), 12, 0.1, 0, 3);
+}
+
+.ez-titulo-app {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.ez-etiqueta-clara {
+    -fx-text-fill: #DBEAFE;
+    -fx-font-weight: bold;
+}
+
+.ez-encabezado .separator .line {
+    -fx-border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ez-campo-titulo {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(255, 255, 255, 0.40);
+    -fx-border-radius: 18;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255, 255, 255, 0.65);
+    -fx-highlight-fill: #93C5FD;
+    -fx-highlight-text-fill: #0F172A;
+    -fx-font-size: 13px;
+    -fx-padding: 6 14;
+}
+
+.ez-campo-titulo:focused {
+    -fx-background-color: rgba(255, 255, 255, 0.26);
+    -fx-border-color: white;
+}
+
+.ez-encabezado .chip-usuario {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-text-fill: white;
+    -fx-padding: 5 14;
+}
+
+.ez-encabezado .estado-guardado,
+.ez-encabezado .estado-sin-guardar {
+    -fx-background-color: rgba(15, 23, 42, 0.28);
+    -fx-background-radius: 12;
+    -fx-padding: 3 10;
+    -fx-font-weight: bold;
+}
+
+.ez-boton-guardar {
+    -fx-background-color: #22C55E;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 18;
+    -fx-padding: 7 22;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 8, 0, 0, 2);
+}
+
+.ez-boton-guardar:hover {
+    -fx-background-color: #16A34A;
+}
+
+/* ---------- Paneles tipo tarjeta ---------- */
+.ez-split {
+    -fx-background-color: #E8EDF5;
+    -fx-padding: 16;
+    -fx-box-border: transparent;
+}
+
+.ez-split > .split-pane-divider {
+    -fx-background-color: transparent;
+    -fx-padding: 0 7;
+}
+
+.ez-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #DCE3EE;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.10), 18, 0.1, 0, 4);
+}
+
+.ez-panel > .viewport {
+    -fx-background-color: transparent;
+}
+
+.ez-form {
+    -fx-background-color: transparent;
+}
+
+.ez-seccion-titulo {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E3A8A;
+}
+
+.ez-subtitulo {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+}
+
+.ez-etiqueta {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.ez-mini-etiqueta {
+    -fx-text-fill: #7C3AED;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.ez-form .separator .line,
+.ez-panel .separator .line {
+    -fx-border-color: #E2E8F0;
+}
+
+/* Campos del formulario */
+.ez-form .text-field,
+.ez-form .combo-box {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+}
+
+.ez-form .text-field {
+    -fx-padding: 8 10;
+}
+
+.ez-form .text-field:focused,
+.ez-form .combo-box:focused,
+.ez-form .combo-box:showing {
+    -fx-background-color: white;
+    -fx-border-color: #2563EB;
+}
+
+.ez-form .text-field.campo-error {
+    -fx-border-color: #DC2626;
+    -fx-background-color: #FEF2F2;
+}
+
+.ez-form .check-box {
+    -fx-text-fill: #334155;
+}
+
+.ez-caja-opciones {
+    -fx-background-color: #EEF2FF;
+    -fx-background-radius: 10;
+    -fx-border-color: #C7D2FE;
+    -fx-border-radius: 10;
+}
+
+.ez-caja-opciones .list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #C7D2FE;
+    -fx-border-radius: 8;
+}
+
+/* ---------- Botones del constructor ---------- */
+.ez-boton-primario {
+    -fx-background-color: linear-gradient(to right, #2563EB, #4F46E5);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.35), 8, 0, 0, 2);
+}
+
+.ez-boton-primario:hover {
+    -fx-background-color: linear-gradient(to right, #1D4ED8, #4338CA);
+}
+
+.ez-boton-morado {
+    -fx-background-color: linear-gradient(to right, #7C3AED, #C026D3);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(124, 58, 237, 0.35), 8, 0, 0, 2);
+}
+
+.ez-boton-morado:hover {
+    -fx-background-color: linear-gradient(to right, #6D28D9, #A21CAF);
+}
+
+.ez-boton-oscuro {
+    -fx-background-color: #4F46E5;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.ez-boton-oscuro:hover {
+    -fx-background-color: #4338CA;
+}
+
+.ez-boton-gris {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #334155;
+    -fx-background-radius: 10;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 10;
+    -fx-padding: 8 0;
+    -fx-cursor: hand;
+}
+
+.ez-boton-gris:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+/* ---------- Vista previa ---------- */
+.ez-preview-titulo {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.ez-contador {
+    -fx-background-color: #DBEAFE;
+    -fx-text-fill: #1E40AF;
+    -fx-background-radius: 12;
+    -fx-padding: 3 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.ez-boton-validar {
+    -fx-background-color: #16A34A;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 16;
+    -fx-padding: 7 16;
+    -fx-cursor: hand;
+}
+
+.ez-boton-validar:hover {
+    -fx-background-color: #15803D;
+}
+
+.ez-boton-limpiar {
+    -fx-background-color: white;
+    -fx-text-fill: #475569;
+    -fx-font-weight: bold;
+    -fx-background-radius: 16;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 16;
+    -fx-padding: 7 16;
+    -fx-cursor: hand;
+}
+
+.ez-boton-limpiar:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.ez-area-preview {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+}
+
+.ez-area-preview > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Campos de respuesta dentro de las tarjetas */
+.tarjeta-pregunta .text-field {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-padding: 7 10;
+}
+
+.tarjeta-pregunta .text-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: #2563EB;
+}
+
+/* =====================================================================
+   Paleta suave: tonos apagados para no cansar la vista
+   ===================================================================== */
+
+/* Encabezado más sobrio */
+.ez-encabezado {
+    -fx-background-color: linear-gradient(to right, #1E3A8A 0%, #3730A3 100%);
+}
+
+.ez-boton-guardar {
+    -fx-background-color: #16A34A;
+}
+
+.ez-boton-guardar:hover {
+    -fx-background-color: #15803D;
+}
+
+/* Fondo general gris azulado */
+.ez-raiz,
+.ez-split {
+    -fx-background-color: #D5DDEA;
+}
+
+/* ---------- Panel izquierdo: tinte índigo suave ---------- */
+.ez-panel-izq {
+    -fx-background-color: #EEF1FB;
+    -fx-background-radius: 14;
+    -fx-border-color: #4F46E5 #C9D1EC #C9D1EC #C9D1EC;
+    -fx-border-width: 4 1 1 1;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.12), 14, 0.1, 0, 3);
+}
+
+.ez-panel-izq > .viewport {
+    -fx-background-color: transparent;
+}
+
+.ez-panel-izq .ez-seccion-titulo {
+    -fx-text-fill: #312E81;
+}
+
+.ez-panel-izq .ez-subtitulo {
+    -fx-text-fill: #5B6478;
+}
+
+.ez-panel-izq .separator .line {
+    -fx-border-color: #CDD4EA;
+}
+
+.ez-panel-izq .ez-form .text-field,
+.ez-panel-izq .ez-form .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #C3CBE3;
+}
+
+.ez-panel-izq .ez-form .text-field:focused,
+.ez-panel-izq .ez-form .combo-box:focused {
+    -fx-border-color: #4F46E5;
+}
+
+.ez-panel-izq .ez-caja-opciones {
+    -fx-background-color: #E3E6F7;
+    -fx-border-color: #C3CBE3;
+}
+
+.ez-panel-izq .ez-caja-opciones .list-view {
+    -fx-border-color: #C3CBE3;
+}
+
+/* Botones de color sólido, sin brillo */
+.ez-panel-izq .ez-boton-primario {
+    -fx-background-color: #4F46E5;
+    -fx-text-fill: white;
+    -fx-effect: none;
+}
+
+.ez-panel-izq .ez-boton-primario:hover {
+    -fx-background-color: #4338CA;
+}
+
+.ez-panel-izq .boton-secundario {
+    -fx-background-color: #F7F8FE;
+    -fx-border-color: #4F46E5;
+    -fx-text-fill: #4338CA;
+}
+
+.ez-panel-izq .boton-secundario:hover {
+    -fx-background-color: white;
+}
+
+.ez-panel-izq .ez-boton-morado {
+    -fx-background-color: #6D28D9;
+    -fx-effect: none;
+}
+
+.ez-panel-izq .ez-boton-morado:hover {
+    -fx-background-color: #5B21B6;
+}
+
+.ez-panel-izq .ez-boton-oscuro {
+    -fx-background-color: #4F46E5;
+}
+
+.ez-panel-izq .ez-boton-oscuro:hover {
+    -fx-background-color: #4338CA;
+}
+
+/* ---------- Panel derecho: tinte lavanda suave ---------- */
+.ez-panel-der {
+    -fx-background-color: #F2EFF9;
+    -fx-background-radius: 14;
+    -fx-border-color: #7C3AED #D8D0EC #D8D0EC #D8D0EC;
+    -fx-border-width: 4 1 1 1;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.12), 14, 0.1, 0, 3);
+}
+
+.ez-panel-der .ez-mini-etiqueta {
+    -fx-text-fill: #6D28D9;
+}
+
+.ez-panel-der .ez-preview-titulo {
+    -fx-text-fill: #1F1A3D;
+}
+
+.ez-panel-der .ez-contador {
+    -fx-background-color: #E4DDF7;
+    -fx-text-fill: #5B21B6;
+}
+
+.ez-panel-der .separator .line {
+    -fx-border-color: #DDD5F0;
+}
+
+.ez-panel-der .ez-boton-limpiar {
+    -fx-background-color: #F8F6FD;
+    -fx-text-fill: #5B21B6;
+    -fx-border-color: #C4B5FD;
+}
+
+.ez-panel-der .ez-boton-limpiar:hover {
+    -fx-background-color: white;
+}
+
+.ez-panel-der .ez-area-preview {
+    -fx-background-color: #E7E2F4;
+    -fx-border-color: #C9BDEA;
+    -fx-border-style: segments(6, 4);
+    -fx-border-width: 1.2;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+.ez-panel-der .ez-area-preview > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Botón de ojo para ver la contraseña ---------- */
+.campo-ojo {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 8;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 40 8 12;
+    -fx-font-size: 13px;
+}
+
+.campo-ojo:focused {
+    -fx-background-color: white;
+    -fx-border-color: #2563EB;
+}
+
+.boton-ojo {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 5 6;
+    -fx-cursor: hand;
+}
+
+.boton-ojo:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+.icono-ojo {
+    -fx-background-color: #64748B;
+}
+
+.boton-ojo:hover .icono-ojo {
+    -fx-background-color: #2563EB;
 }

@@ -346,7 +346,7 @@ public class EncuestaController {
             HBox header = new HBox(8);
             String textoObligatoria = p.isObligatoria() ? " *" : " (Opcional)";
             Label lblPregunta = new Label(numero + ". " + p.getEnunciado() + textoObligatoria);
-            lblPregunta.setStyle("-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: " + (p.isObligatoria() ? "#0F172A;" : "#475569;"));
+            lblPregunta.setStyle("-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: " + (p.isObligatoria() ? "#0F172A;" : "#334155;"));
             lblPregunta.setWrapText(true);
             HBox.setHgrow(lblPregunta, Priority.ALWAYS);
 
@@ -411,7 +411,7 @@ public class EncuestaController {
 
         if (total == 0) {
             Label vacio = new Label("Aún no hay preguntas. Agrega una desde el panel izquierdo.");
-            vacio.setStyle("-fx-text-fill: #94A3B8; -fx-font-style: italic;");
+            vacio.setStyle("-fx-text-fill: #7C6FA8; -fx-font-style: italic; -fx-font-size: 14px; -fx-padding: 4 0 0 4;");
             contenedorPreguntasPreview.getChildren().add(vacio);
             Animaciones.fundidoEntrada(vacio, 400);
         }
