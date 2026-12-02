@@ -1,69 +1,59 @@
 <div align="center">
 
-# 📊 ezEncuestaFx
+# ezEncuestaFx
 
 <p align="center">
   <b>Aplicación de escritorio moderna y robusta desarrollada en JavaFX para la creación, gestión, validación en tiempo real y exportación de encuestas personalizadas.</b>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk" alt="Java 21">
-  <img src="https://img.shields.io/badge/JavaFX-21.0.6-blue?style=for-the-badge&logo=java" alt="JavaFX">
-  <img src="https://img.shields.io/badge/PostgreSQL-Database-336791?style=for-the-badge&logo=postgresql" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Apache%20POI-Word%20Export-2B579A?style=for-the-badge&logo=microsoftword" alt="Apache POI">
-  <img src="https://img.shields.io/badge/JasperReports-Analytics-red?style=for-the-badge" alt="JasperReports">
-  <img src="https://img.shields.io/badge/Google%20Gemini-AI%20Integration-4285F4?style=for-the-badge&logo=google" alt="Google Gemini">
-  <img src="https://img.shields.io/badge/Maven-Build%20System-C71A36?style=for-the-badge&logo=apachemaven" alt="Maven">
-</p>
-
----
-
 </div>
 
-## 📑 Tabla de Contenidos
+---
 
-- [✨ Características Principales](#-características-principales)
-- [🛠️ Tecnologías y Librerías](#️-tecnologías-y-librerías)
-- [📁 Arquitectura y Estructura del Proyecto](#-arquitectura-y-estructura-del-proyecto)
-- [🗄️ Configuración de la Base de Datos](#️-configuración-de-la-base-de-datos)
-- [🤖 Integración con Inteligencia Artificial (Google Gemini)](#-integración-con-inteligencia-artificial-google-gemini)
-- [🚀 Guía de Instalación y Ejecución](#-guía-de-instalación-y-ejecución)
-- [⌨️ Menús y Atajos de Teclado](#️-menús-y-atajos-de-teclado)
-- [📊 Reportes con JasperReports](#-reportes-con-jasperreports)
-- [🔒 Seguridad y Cifrado de Contraseñas](#-security)
+## Tabla de Contenidos
+
+- [Características Principales](#características-principales)
+- [Tecnologías y Librerías](#tecnologías-y-librerías)
+- [Arquitectura y Estructura del Proyecto](#arquitectura-y-estructura-del-proyecto)
+- [Configuración de la Base de Datos](#configuración-de-la-base-de-datos)
+- [Integración con Inteligencia Artificial (Google Gemini)](#integración-con-inteligencia-artificial-google-gemini)
+- [Guía de Instalación y Ejecución](#guía-de-instalación-y-ejecución)
+- [Menús y Atajos de Teclado](#menús-y-atajos-de-teclado)
+- [Reportes con JasperReports](#reportes-con-jasperreports)
+- [Seguridad y Cifrado de Contraseñas](#seguridad-y-cifrado-de-contraseñas)
 
 ---
 
-## ✨ Características Principales
+## Características Principales
 
-### 🏗️ Constructor Dinámico de Encuestas
+### Constructor Dinámico de Encuestas
 - **Título personalizado** y gestión completa de preguntas de forma intuitiva.
 - **Tipos de respuesta avanzados**:
-  - 📝 **Texto (Abierta):** Campo de entrada libre para respuestas alfanuméricas.
-  - 🔢 **Numérica:** Filtro en tiempo real que bloquea letras y caracteres especiales, permitiendo solo enteros y decimales.
-  - 🔘 **Selección Única:** Grupo exclusivo (`RadioButton`) para elegir una única opción.
-  - ☑️ **Selección Múltiple:** Casillas independientes (`CheckBox`) para marcar múltiples opciones simultáneamente.
+  - **Texto (Abierta):** Campo de entrada libre para respuestas alfanuméricas.
+  - **Numérica:** Filtro en tiempo real que bloquea letras y caracteres especiales, permitiendo solo enteros y decimales.
+  - **Selección Única:** Grupo exclusivo (`RadioButton`) para elegir una única opción.
+  - **Selección Múltiple:** Casillas independientes (`CheckBox`) para marcar múltiples opciones simultáneamente.
 - **Reglas de Obligatoriedad:** Configuración individual de preguntas obligatorias (`*`) u opcionales.
 
-### 🤖 Generación de Preguntas con IA (Google Gemini)
+### Generación de Preguntas con IA (Google Gemini)
 - Integración nativa con la API de **Google Gemini (`gemini-3.5-flash-lite`)**.
 - Capacidad para generar automáticamente preguntas estructuradas y variadas a partir de un tema ingresado por el usuario.
 
-### 💾 Banco de Preguntas Inteligente
+### Banco de Preguntas Inteligente
 - Cada pregunta creada se almacena automáticamente en el banco personal del usuario.
 - Permite buscar, filtrar por tipo, consultar en qué encuestas previas se utilizaron y reutilizarlas en nuevas encuestas con un solo clic.
 
-### 👁️ Vista Previa Interactiva y Simulador de Validación
+### Vista Previa Interactiva y Simulador de Validación
 - Panel derecho con renderizado instantáneo de la encuesta.
 - Simulador interactivo para verificar que las reglas de validación y obligatoriedad funcionen correctamente antes de exportar.
 
-### 📄 Exportación Profesional
+### Exportación Profesional
 - **Exportación a Microsoft Word (`.docx`)** mediante **Apache POI**: Genera documentos limpios con metadatos, fecha, indicadores de obligatoriedad y campos formateados.
 - **Reportes analíticos con JasperReports**: Generación de informes profesionales (`.jrxml`) visualizables, imprimibles o exportables a PDF.
 
 ---
 
-## 🛠️ Tecnologías y Librerías
+## Tecnologías y Librerías
 
 | Tecnología | Versión | Propósito en el Proyecto |
 | :--- | :--- | :--- |
@@ -79,7 +69,7 @@
 
 ---
 
-## 📁 Arquitectura y Estructura del Proyecto
+## Arquitectura y Estructura del Proyecto
 
 ```text
 ezEncuestaFX/
@@ -134,7 +124,7 @@ ezEncuestaFX/
 
 ---
 
-## 🗄️ Configuración de la Base de Datos
+## Configuración de la Base de Datos
 
 1. **Crear la base de datos** en PostgreSQL (mediante `psql` o pgAdmin):
    ```sql
@@ -154,7 +144,7 @@ ezEncuestaFX/
 
 ---
 
-## 🤖 Integración con Inteligencia Artificial (Google Gemini)
+## Integración con Inteligencia Artificial (Google Gemini)
 
 La aplicación permite generar preguntas automáticas usando Google Gemini. Para habilitar esta función:
 1. Obtén una API Key gratuita en [Google AI Studio](https://aistudio.google.com/).
@@ -170,7 +160,7 @@ La aplicación permite generar preguntas automáticas usando Google Gemini. Para
 
 ---
 
-## 🚀 Guía de Instalación y Ejecución
+## Guía de Instalación y Ejecución
 
 ### Prerrequisitos
 - **JDK 21** instalado y configurado en el `PATH`.
@@ -197,7 +187,7 @@ La aplicación permite generar preguntas automáticas usando Google Gemini. Para
 
 ---
 
-## ⌨️ Menús y Atajos de Teclado
+## Menús y Atajos de Teclado
 
 La interfaz cuenta con una barra de menús superior completa con las siguientes opciones:
 
@@ -218,12 +208,12 @@ La interfaz cuenta con una barra de menús superior completa con las siguientes 
 
 ---
 
-## 🔒 Seguridad
+## Seguridad y Cifrado de Contraseñas
 
 - **Cifrado de Contraseñas:** Las credenciales de usuario nunca se almacenan en texto plano. Se utiliza el algoritmo estándar de la industria **PBKDF2WithHmacSHA256** con sal (`salt`) aleatoria por cada usuario mediante la clase [`Seguridad.java`](src/main/java/com/tuempresa/ezencuestafx/db/Seguridad.java).
 
 ---
 
 <div align="center">
-  <p>Desarrollado con ❤️ usando JavaFX y PostgreSQL.</p>
+  <p>Desarrollado con JavaFX y PostgreSQL.</p>
 </div>
